@@ -272,3 +272,5 @@ if [ -f '/Users/mbr/gcp/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/m
 
 # The next line enables shell command completion for Docker.
 [ -f '/Users/mbr/.docker/zsh_completion' ] && source '/Users/mbr/.docker/zsh_completion'
+
+. "$HOME/.local/bin/env"

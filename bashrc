@@ -72,3 +72,5 @@ complete -W "$(curl --connect-timeout 1 --max-time 2 -sk https://dnsaas-proxy.ms
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 
 complete -C /usr/local/bin/consul consul
+
+. "$HOME/.local/bin/env"
