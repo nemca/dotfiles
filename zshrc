@@ -5,6 +5,7 @@ BREWHOME="/usr/local"
 if [[ "arm" == $(uname -p) ]]; then
     BREWHOME="/opt/homebrew"
 fi
+export PATH="${BREWHOME}/opt/ansible@9/bin:$PATH"
 export PATH="${BREWHOME}/opt/coreutils/libexec/gnubin:$PATH"
 export PATH="${BREWHOME}/opt/openssl@1.1/bin:$PATH"
 export PATH="${BREWHOME}/opt/curl/bin:$PATH"
