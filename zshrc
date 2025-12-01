@@ -5,7 +5,6 @@ BREWHOME="/usr/local"
 if [[ "arm" == $(uname -p) ]]; then
     BREWHOME="/opt/homebrew"
 fi
-export PATH="${BREWHOME}/opt/ansible@9/bin:$PATH"
 export PATH="${BREWHOME}/opt/coreutils/libexec/gnubin:$PATH"
 export PATH="${BREWHOME}/opt/openssl@1.1/bin:$PATH"
 export PATH="${BREWHOME}/opt/curl/bin:$PATH"
@@ -17,6 +16,7 @@ export PATH="${BREWHOME}/opt/lsof/bin:$PATH"
 export PATH="${BREWHOME}/opt/jpeg/bin:$PATH"
 export PATH="$HOME/go/bin:$PATH"
 export PATH="${BREWHOME}/bin:/opt/homebrew/sbin:$PATH"
+export PATH="${BREWHOME}/opt/ansible@9/bin:$PATH"
 
 export CDPATH="$HOME/git/nemca:$HOME/git/mixanemca:$HOME/git/perfectcircletech:$HOME/go/src/github.com/mixanemca:$HOME/go/src/github.com/nemca:$HOME/git/tengri"
 
@@ -264,12 +264,6 @@ export SSH_AGENT_PID=$(lsof -t "${SSH_AUTH_SOCK}")
 
 # The next line enables shell command completion for gcloud.
 [ -f '/Users/mbr/gcp/google-cloud-sdk/completion.zsh.inc' ] && source '/Users/mbr/gcp/google-cloud-sdk/completion.zsh.inc'
-
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/mbr/gcp/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/mbr/gcp/google-cloud-sdk/path.zsh.inc'; fi
-
-# The next line enables shell command completion for gcloud.
-if [ -f '/Users/mbr/gcp/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/mbr/gcp/google-cloud-sdk/completion.zsh.inc'; fi
 
 # The next line enables shell command completion for Docker.
 [ -f '/Users/mbr/.docker/zsh_completion' ] && source '/Users/mbr/.docker/zsh_completion'
