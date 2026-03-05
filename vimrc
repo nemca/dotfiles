@@ -1,48 +1,25 @@
 set rtp+=~/.vim/bundle/Vundle.vim
 call vundle#begin()
-  Plugin 'gmarik/Vundle.vim'
+  Plugin 'VundleVim/Vundle.vim'
   Plugin 'tpope/vim-fugitive'
-  Plugin 'L9'
-  Plugin 'bruno-/vim-man'
-  Plugin 'rstacruz/sparkup', {'rtp': 'vim/'}
   Plugin 'vim-airline/vim-airline'
   Plugin 'vim-airline/vim-airline-themes'
-  Plugin 'https://github.com/ap/vim-templates.git'
-  Plugin 'https://github.com/henrik/vim-indexed-search.git'
-  Plugin 'https://github.com/scrooloose/nerdtree.git'
-  Plugin 'https://github.com/Raimondi/delimitMate'
-  Plugin 'https://github.com/scrooloose/nerdcommenter'
-  Plugin 'rizzatti/dash.vim'
+  Plugin 'henrik/vim-indexed-search.git'
+  Plugin 'scrooloose/nerdtree.git'
+  Plugin 'Raimondi/delimitMate'
+  Plugin 'scrooloose/nerdcommenter'
   Plugin 'fatih/vim-nginx'
   Plugin 'https://github.com/tpope/vim-surround'
   Plugin 'hashivim/vim-terraform'
-  " Python
-  Plugin 'https://github.com/nvie/vim-flake8'
   Plugin 'pearofducks/ansible-vim'
-  " Puppet
-  Plugin 'https://github.com/rodjek/vim-puppet.git'
-  " Go
   Plugin 'fatih/vim-go'
-  Plugin 'Coornail/vim-go-conceal'
   Plugin 'majutsushi/tagbar'
-  Plugin 'AndrewRadev/splitjoin.vim'
   Plugin 'SirVer/ultisnips'
   Plugin 'honza/vim-snippets'
   Plugin 'Valloric/YouCompleteMe'
-  " Themes
-  Plugin 'gruvbox-community/gruvbox'
   Plugin 'fatih/molokai'
-  " Markdown
   Plugin 'godlygeek/tabular'
   Plugin 'plasticboy/vim-markdown'
-  " Terminal
-  Plugin 'voldikss/vim-floaterm'
-  " Toml
-  Plugin 'cespare/vim-toml'
-  " Tmux
-  Plugin 'tmux-plugins/vim-tmux'
-  Plugin 'tmux-plugins/vim-tmux-focus-events'
-  Plugin 'edkolev/tmuxline.vim'
 call vundle#end()            " required
 filetype plugin indent on    " required
 
@@ -114,8 +91,8 @@ endif
 let g:airline_symbols.space = "\ua0"
 
 let g:bufferline_echo = 0
-let g:gruvbox_contrast_dark = "hard"
-let g:gruvbox_contrast_light = "hard"
+"let g:gruvbox_contrast_dark = "hard"
+"let g:gruvbox_contrast_light = "hard"
 let g:molokai_original = 1
 let g:rehash256 = 1
 let g:tagbar_ctags_bin='/opt/homebrew/bin/ctags'
@@ -129,8 +106,6 @@ let g:ycm_global_ycm_extra_conf = '/Users/mbr/.vim/bundle/YouCompleteMe/third_pa
 let g:templates_empty_files = 1
 " enable all Python syntax highlighting features
 let python_highlight_all = 1
-" Puppet. Disable automatic => alignment
-let g:puppet_align_hashes = 0
 
 " ========== ansible ==========
 let g:ansible_attribute_highlight = "od"
@@ -210,7 +185,7 @@ let g:vim_markdown_conceal = 0
 let g:vim_markdown_conceal_code_blocks = 0
 let g:vim_markdown_frontmatter = 1
 let g:vim_markdown_json_frontmatter = 1
-let g:vim_markdown_no_extensions_in_markdown = 1
+let g:vim_markdown_no_extensions_in_markdown = 0
 " Stash
 let g:stash_line_map = '<leader>st'
 let g:stash_line_git_remote = 'upstream'
@@ -236,7 +211,6 @@ set concealcursor=nvc
 set langmap=ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯ;ABCDEFGHIJKLMNOPQRSTUVWXYZ,фисвуапршолдьтщзйкыегмцчня;abcdefghijklmnopqrstuvwxyz
 
 color molokai
-" color gruvbox
 
 nnoremap <F2> :set paste!<CR>
 nnoremap <F3> :set hlsearch!<CR>
