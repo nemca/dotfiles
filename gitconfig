@@ -6,6 +6,7 @@
     packedGitWindowSize = 128m
 
 [merge]
+    ff = only
     tool = vimdiff
     log = true
 
@@ -14,6 +15,9 @@
 
 [grep]
     linenumber = true
+
+[pull]
+    ff = only
 
 [push]
     #default = current
