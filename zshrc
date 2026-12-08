@@ -177,6 +177,12 @@ complete -o nospace -C ${BREWHOME}/bin/minio-client minio-client
 # Use emacs-like key bindings by default:
 bindkey -e
 
+# Rex: Ctrl+Left / Ctrl+Right move by word.
+if [[ -n ${REX_BLOCK:-} ]]; then
+  bindkey '\e[1;5D' backward-word
+  bindkey '\e[1;5C' forward-word
+fi
+
 # [Ctrl-r] - Search backward incrementally for a specified string. The string
 # may begin with ^ to anchor the search to the beginning of the line.
 bindkey '^r' history-incremental-search-backward
