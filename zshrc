@@ -249,12 +249,15 @@ t() {
 }
 compdef _ssh t=ssh
 
-# ssh-agent
-export SSH_AUTH_SOCK="${TMPDIR}/ssh-agent.socket"
-if ! pgrep -q ssh-agent; then
-  eval $(ssh-agent -a "${SSH_AUTH_SOCK}"| sed -r '/Agent pid/ d')
+# Keep the inherited SSH agent socket; fall back to the macOS agent if needed.
+if [[ ! -S ${SSH_AUTH_SOCK:-} && -x /bin/launchctl ]]; then
+  _launchd_ssh_sock=$(/bin/launchctl getenv SSH_AUTH_SOCK 2>/dev/null)
+  if [[ -S $_launchd_ssh_sock ]]; then
+    export SSH_AUTH_SOCK="$_launchd_ssh_sock"
+    unset SSH_AGENT_PID
+  fi
+  unset _launchd_ssh_sock
 fi
-export SSH_AGENT_PID=$(lsof -t "${SSH_AUTH_SOCK}")
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 [ -f ~/.zshrc-private ] && source ~/.zshrc-private
